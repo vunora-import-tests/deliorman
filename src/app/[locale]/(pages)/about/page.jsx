@@ -13,6 +13,7 @@ import ScheduleSection from "@components/sections/Schedule";
 import CountersSection from "@components/sections/Counters";
 import CallToActionFourSection from "@components/sections/CallToActionFour";
 import { buildAlternates } from "@/src/i18n/seo";
+import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
 
 export async function generateMetadata() {
   const t = await getTranslations("meta");
@@ -30,17 +31,23 @@ export async function generateMetadata() {
 }
 
 async function About() {
+  const { data: cmsPage } = await fetchPage("about", vunoraLocale(await getLocale()));
+  const f = readFields(cmsPage);
   const t = await getTranslations("about");
 
-  return (
-    <>
+  const sections = {
+    tst_dynamic_banner: (f) => (
+      /* vunora-anchor: fragment[0]/div[0] */
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
-          pageTitle={t("pageTitle")}
-          description={t("pageDescription")}
-          breadTitle={t("breadTitle")}
+          pageTitle={f.text_1 ?? t("pageTitle")}
+          description={f.text_2 ?? t("pageDescription")}
+          breadTitle={f.text_3 ?? t("breadTitle")}
         />
       </div>
+    ),
+    tst_dynamic_content: (f) => (
+      /* vunora-anchor: fragment[0]/div[1] */
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -98,6 +105,11 @@ async function About() {
           </div>
         </div>
       </div>
+    ),
+  }
+  return (
+    <>
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 }

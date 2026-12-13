@@ -8,8 +8,12 @@ import { Link } from "@/src/i18n/navigation";
 import PageBanner from "@components/PageBanner";
 import DarkSection from "@components/DarkSection";
 import { getOrdersPhoneDisplay, getReservationsPhoneDisplay } from "@library/siteContact";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../../../lib/vunora";
+import { useLocale } from "next-intl";
 
 const SpecialDays = () => {
+  const { data: cmsPage } = fetchPageClient("special-days", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const t = useTranslations("components.specialDays");
   const tc = useTranslations("common");
   const ordersPhone = getOrdersPhoneDisplay();
@@ -20,9 +24,9 @@ const SpecialDays = () => {
     <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner 
-          pageTitle={t("pageTitle")}
-          description={t("pageDescription")}
-          breadTitle={t("breadTitle")}
+          pageTitle={f.text_1 ?? t("pageTitle")}
+          description={f.text_2 ?? t("pageDescription")}
+          breadTitle={f.text_3 ?? t("breadTitle")}
         />
       </div>
       
@@ -37,11 +41,11 @@ const SpecialDays = () => {
                   <div className="text-center tst-mb-60">
                     <div className="tst-suptitle tst-suptitle-center tst-mb-15" style={{color: '#f39c12'}}>
                       <i className="fas fa-glass-cheers" style={{marginRight: '8px'}}></i>
-                      {t("subtitle")}
+                      {f.text_4 ?? t("subtitle")}
                     </div>
-                    <h3 className="tst-mb-30">{t("title")}</h3>
+                    <h3 className="tst-mb-30">{f.heading_1 ?? t("title")}</h3>
                     <p className="tst-text tst-text-lg">
-                      {t("description")}
+                      {f.para_1 ?? t("description")}
                     </p>
                   </div>
                 </div>
@@ -54,9 +58,9 @@ const SpecialDays = () => {
                     <div className="tst-icon-frame tst-mb-20">
                       <i className="fas fa-birthday-cake" style={{fontSize: '56px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{t("events.birthdays")}</h5>
+                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{f.events_birthdays_1 ?? t("events.birthdays")}</h5>
                     <p className="tst-text">
-                      {t("events.birthdaysDesc")}
+                      {f.events_birthdays_desc_1 ?? t("events.birthdaysDesc")}
                     </p>
                   </div>
                 </div>
@@ -65,9 +69,9 @@ const SpecialDays = () => {
                     <div className="tst-icon-frame tst-mb-20">
                       <i className="fas fa-ring" style={{fontSize: '56px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{t("events.engagements")}</h5>
+                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{f.events_engagements_1 ?? t("events.engagements")}</h5>
                     <p className="tst-text">
-                      {t("events.engagementsDesc")}
+                      {f.events_engagements_desc_1 ?? t("events.engagementsDesc")}
                     </p>
                   </div>
                 </div>
@@ -76,9 +80,9 @@ const SpecialDays = () => {
                     <div className="tst-icon-frame tst-mb-20">
                       <i className="fas fa-users" style={{fontSize: '56px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{t("events.family")}</h5>
+                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{f.events_family_1 ?? t("events.family")}</h5>
                     <p className="tst-text">
-                      {t("events.familyDesc")}
+                      {f.events_family_desc_1 ?? t("events.familyDesc")}
                     </p>
                   </div>
                 </div>
@@ -87,9 +91,9 @@ const SpecialDays = () => {
                     <div className="tst-icon-frame tst-mb-20">
                       <i className="fas fa-briefcase" style={{fontSize: '56px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{t("events.corporate")}</h5>
+                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{f.events_corporate_1 ?? t("events.corporate")}</h5>
                     <p className="tst-text">
-                      {t("events.corporateDesc")}
+                      {f.events_corporate_desc_1 ?? t("events.corporateDesc")}
                     </p>
                   </div>
                 </div>
@@ -98,9 +102,9 @@ const SpecialDays = () => {
                     <div className="tst-icon-frame tst-mb-20">
                       <i className="fas fa-graduation-cap" style={{fontSize: '56px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{t("events.graduation")}</h5>
+                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{f.events_graduation_1 ?? t("events.graduation")}</h5>
                     <p className="tst-text">
-                      {t("events.graduationDesc")}
+                      {f.events_graduation_desc_1 ?? t("events.graduationDesc")}
                     </p>
                   </div>
                 </div>
@@ -109,9 +113,9 @@ const SpecialDays = () => {
                     <div className="tst-icon-frame tst-mb-20">
                       <i className="fas fa-star-and-crescent" style={{fontSize: '56px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{t("events.religious")}</h5>
+                    <h5 className="tst-mb-15" style={{color: '#05232B'}}>{f.events_religious_1 ?? t("events.religious")}</h5>
                     <p className="tst-text">
-                      {t("events.religiousDesc")}
+                      {f.events_religious_desc_1 ?? t("events.religiousDesc")}
                     </p>
                   </div>
                 </div>
@@ -131,28 +135,28 @@ const SpecialDays = () => {
                   }}>
                     <div className="tst-suptitle tst-mb-15" style={{color: '#f39c12'}}>
                       <i className="fas fa-paint-brush" style={{marginRight: '8px'}}></i>
-                      {t("decorationSection.subtitle")}
+                      {f.decoration_section_subtitle_1 ?? t("decorationSection.subtitle")}
                     </div>
-                    <h4 className="tst-mb-20" style={{color: '#05232B'}}>{t("decorationSection.title")}</h4>
+                    <h4 className="tst-mb-20" style={{color: '#05232B'}}>{f.decoration_section_title_1 ?? t("decorationSection.title")}</h4>
                     <p className="tst-text tst-mb-20">
-                      {t("decorationSection.description")}
+                      {f.decoration_section_description_1 ?? t("decorationSection.description")}
                     </p>
                     <ul style={{listStyle: 'none', padding: 0}}>
                       <li className="tst-text tst-mb-10">
                         <i className="fas fa-check-circle" style={{color: '#f39c12', marginRight: '10px'}}></i>
-                        {t("decorationSection.balloons")}
+                        {f.decoration_section_balloons_1 ?? t("decorationSection.balloons")}
                       </li>
                       <li className="tst-text tst-mb-10">
                         <i className="fas fa-check-circle" style={{color: '#f39c12', marginRight: '10px'}}></i>
-                        {t("decorationSection.themed")}
+                        {f.decoration_section_themed_1 ?? t("decorationSection.themed")}
                       </li>
                       <li className="tst-text tst-mb-10">
                         <i className="fas fa-check-circle" style={{color: '#f39c12', marginRight: '10px'}}></i>
-                        {t("decorationSection.lighting")}
+                        {f.decoration_section_lighting_1 ?? t("decorationSection.lighting")}
                       </li>
                       <li className="tst-text tst-mb-10">
                         <i className="fas fa-check-circle" style={{color: '#f39c12', marginRight: '10px'}}></i>
-                        {t("decorationSection.tables")}
+                        {f.decoration_section_tables_1 ?? t("decorationSection.tables")}
                       </li>
                     </ul>
                   </div>
@@ -172,7 +176,7 @@ const SpecialDays = () => {
                     ) : (
                       <Image 
                         src="/img/decoration_footage/ukrasa1.webp"
-                        alt={t("decorationSection.imageAlt")}
+                        alt={f.decoration_section_image_alt_1 ?? t("decorationSection.imageAlt")}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         style={{ objectFit: 'cover' }}
@@ -190,11 +194,11 @@ const SpecialDays = () => {
                     <div className="text-center tst-mb-40">
                       <div className="tst-suptitle tst-white-2 tst-mb-15">
                         <i className="fas fa-star-and-crescent" style={{marginRight: '10px'}}></i>
-                        {t("mevlid.subtitle")}
+                        {f.mevlid_subtitle_1 ?? t("mevlid.subtitle")}
                       </div>
-                      <h3 className="tst-white-2 tst-mb-20">{t("mevlid.title")}</h3>
+                      <h3 className="tst-white-2 tst-mb-20">{f.mevlid_title_1 ?? t("mevlid.title")}</h3>
                       <p className="tst-text-lg tst-white-2">
-                        {t("mevlid.description")}
+                        {f.mevlid_description_1 ?? t("mevlid.description")}
                       </p>
                     </div>
 
@@ -226,9 +230,9 @@ const SpecialDays = () => {
                               <i className="fas fa-drumstick-bite" style={{fontSize: '20px'}}></i>
                             </div>
                             <div>
-                              <h5 className="tst-white-2 tst-mb-10">{t("mevlid.chickenLeg")}</h5>
+                              <h5 className="tst-white-2 tst-mb-10">{f.mevlid_chicken_leg_1 ?? t("mevlid.chickenLeg")}</h5>
                               <p className="tst-text tst-white-2" style={{opacity: 0.9, fontSize: '14px', marginBottom: 0}}>
-                                {t("mevlid.chickenLegDesc")}
+                                {f.mevlid_chicken_leg_desc_1 ?? t("mevlid.chickenLegDesc")}
                               </p>
                             </div>
                           </div>
@@ -260,9 +264,9 @@ const SpecialDays = () => {
                               <i className="fas fa-utensils" style={{fontSize: '20px'}}></i>
                             </div>
                             <div>
-                              <h5 className="tst-white-2 tst-mb-10">{t("mevlid.chickenSteak")}</h5>
+                              <h5 className="tst-white-2 tst-mb-10">{f.mevlid_chicken_steak_1 ?? t("mevlid.chickenSteak")}</h5>
                               <p className="tst-text tst-white-2" style={{opacity: 0.9, fontSize: '14px', marginBottom: 0}}>
-                                {t("mevlid.chickenSteakDesc")}
+                                {f.mevlid_chicken_steak_desc_1 ?? t("mevlid.chickenSteakDesc")}
                               </p>
                             </div>
                           </div>
@@ -280,7 +284,7 @@ const SpecialDays = () => {
                       }}>
                         <i className="fas fa-info-circle" style={{fontSize: '24px', color: '#f39c12', marginBottom: '10px', display: 'block'}}></i>
                         <p className="tst-text-lg tst-white-2" style={{marginBottom: 0}}>
-                          <strong>{t("mevlid.customNote")}</strong>
+                          <strong>{f.mevlid_custom_note_1 ?? t("mevlid.customNote")}</strong>
                         </p>
                       </div>
                     </div>
@@ -304,16 +308,16 @@ const SpecialDays = () => {
                         onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#f39c12'}
                       >
                         <i className="fas fa-calendar" style={{marginRight: '10px'}}></i>
-                        <span>{tc("reserveTable")}</span>
+                        <span>{f.text_5 ?? tc("reserveTable")}</span>
                       </Link>
                       
                       <p className="tst-text tst-white-2 mt-3" style={{opacity: 0.8}}>
                         <i className="fas fa-phone" style={{marginRight: '8px'}}></i>
-                        Телефон за поръчки: {ordersPhone}
+                        {f.para_2 ?? 'Телефон за поръчки:'} {ordersPhone}
                       </p>
                       <p className="tst-text tst-white-2" style={{opacity: 0.8}}>
                         <i className="fas fa-calendar-check" style={{marginRight: '8px'}}></i>
-                        Телефон за резервации: {reservationsPhone}
+                        {f.para_3 ?? 'Телефон за резервации:'} {reservationsPhone}
                       </p>
                     </div>
                   </DarkSection>

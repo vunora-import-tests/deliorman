@@ -19,6 +19,8 @@ import { useMasaSession } from "./useMasaSession";
 import { useWaiterCall } from "./useWaiterCall";
 import { playClick } from "./masaAudioUtils";
 import { MasaTasteWizard } from "./MasaTasteWizard";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaClientProps {
   initialLocale?: Locale;
@@ -31,6 +33,8 @@ function formatTime(seconds: number): string {
 }
 
 export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {}) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const searchParams = useSearchParams();
   const vipSecret = searchParams.get("vip")?.trim() || "";
   const isVipLink = vipSecret.length > 0;
@@ -210,8 +214,8 @@ export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {
             <footer className={styles.footer}>
               <p className={styles.footerNote}>{t(locale, "colophon")}</p>
               <p className={styles.footerCredit}>
-                <a href="https://portfolio.melihzafer.me" target="_blank" rel="noopener noreferrer">
-                  Powered by Melih Hyusein
+                <a href={f.masa_client_link_href_1 ?? 'https://portfolio.melihzafer.me'} target="_blank" rel="noopener noreferrer">
+                  {f.masa_client_link_label_1 ?? 'Powered by Melih Hyusein'}
                 </a>
               </p>
             </footer>
@@ -239,7 +243,7 @@ export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {
               playClick(soundEnabled);
               setWizardOpen(true);
             }}
-            aria-label={t(locale, "wizardTitle")}
+            aria-label={f.masa_client_button_label_1 ?? t(locale, "wizardTitle")}
           >
             <Sparkles size={22} aria-hidden="true" />
           </button>

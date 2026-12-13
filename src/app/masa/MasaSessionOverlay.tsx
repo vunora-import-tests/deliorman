@@ -2,6 +2,8 @@ import { QrCode, Wifi } from "lucide-react";
 
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles, SessionState } from "./masaTypes";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaSessionOverlayProps {
   locale: Locale;
@@ -11,10 +13,12 @@ interface MasaSessionOverlayProps {
 }
 
 export function MasaSessionOverlay({ locale, notice, sessionState, styles }: MasaSessionOverlayProps) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   if (sessionState === "loading") {
     // Skeleton: tabs + a title + a few rows so the screen never reads as broken.
     return (
-      <div className={styles.skeletonWrap} aria-busy="true" aria-label={t(locale, "loading")}>
+      <div className={styles.skeletonWrap} aria-busy="true" aria-label={f.masa_session_overlay_text_1 ?? t(locale, "loading")}>
         <div className={styles.skelTabs}>
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className={`${styles.skelChip} ${styles.shimmer}`} />

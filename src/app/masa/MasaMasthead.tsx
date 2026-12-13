@@ -3,6 +3,8 @@ import { Settings2 } from "lucide-react";
 
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles } from "./masaTypes";
+import { fetchPageClient, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 interface MasaMastheadProps {
   isVip: boolean;
@@ -26,6 +28,8 @@ export function MasaMasthead({
   styles,
   tableId,
 }: MasaMastheadProps) {
+  const { data: cmsPage } = fetchPageClient("table", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const tableLabel = isVip
     ? t(locale, "vipBadge")
     : `${t(locale, "tableNumberLabel")} ${tableId || "—"}`;
@@ -37,7 +41,7 @@ export function MasaMasthead({
           <button
             type="button"
             className={styles.settingsBtn}
-            aria-label={t(locale, "settings")}
+            aria-label={f.masa_masthead_button_label_1 ?? t(locale, "settings")}
             aria-expanded={menuOpen}
             onClick={onOpenMenu}
           >
@@ -64,7 +68,7 @@ export function MasaMasthead({
           </div>
         </div>
 
-        <div className={styles.langGroup} role="group" aria-label={t(locale, "language")}>
+        <div className={styles.langGroup} role="group" aria-label={f.masa_masthead_text_1 ?? t(locale, "language")}>
           {LOCALES.map((option) => (
             <button
               key={option}

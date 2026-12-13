@@ -6,6 +6,7 @@ import DarkSection from "@components/DarkSection";
 import NewSpecialtiesCTA from "@components/sections/NewSpecialtiesCTALazy";
 import { getOrdersPhoneDisplay, getOrdersPhoneHref, getReservationsPhoneDisplay, getReservationsPhoneHref } from "@library/siteContact";
 import { buildAlternates } from "@/src/i18n/seo";
+import { fetchPage, readFields, vunoraLocale } from "../../../../lib/vunora";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -24,6 +25,8 @@ export async function generateMetadata() {
 }
 
 const LunchMenu = async () => {
+  const { data: cmsPage } = await fetchPage("lunch-menu", vunoraLocale(await getLocale()));
+  const f = readFields(cmsPage);
   const t = await getTranslations("components.lunchMenu");
   const ordersPhone = getOrdersPhoneDisplay();
   const ordersPhoneHref = getOrdersPhoneHref();
@@ -34,9 +37,9 @@ const LunchMenu = async () => {
     <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner 
-          pageTitle={t("pageTitle")}
-          description={t("pageDescription")}
-          breadTitle={t("breadTitle")}
+          pageTitle={f.text_1 ?? t("pageTitle")}
+          description={f.text_2 ?? t("pageDescription")}
+          breadTitle={f.text_3 ?? t("breadTitle")}
         />
       </div>
       
@@ -48,10 +51,10 @@ const LunchMenu = async () => {
               <div className="row justify-content-center">
                 <div className="col-lg-8">
                   <div className="text-center tst-mb-60">
-                    <div className="tst-suptitle tst-suptitle-center tst-mb-15">{t("subtitle")}</div>
-                    <h3 className="tst-mb-30">{t("title")}</h3>
+                    <div className="tst-suptitle tst-suptitle-center tst-mb-15">{f.text_4 ?? t("subtitle")}</div>
+                    <h3 className="tst-mb-30">{f.heading_1 ?? t("title")}</h3>
                     <p className="tst-text tst-mb-30">
-                      {t("description")}
+                      {f.para_1 ?? t("description")}
                     </p>
                   </div>
                 </div>
@@ -67,24 +70,24 @@ const LunchMenu = async () => {
                             <div className="tst-fade-up tst-active">
                               <div className="tst-suptitle tst-white-2 tst-mb-15">
                                 <i className="fab fa-facebook" style={{marginRight: '10px'}}></i>
-                                {t("facebookSubtitle")}
+                                {f.text_5 ?? t("facebookSubtitle")}
                               </div>
                             </div>
-                            <h3 className="tst-white-2 tst-mb-20 tst-fade-up tst-active">{t("facebookTitle")}</h3>
+                            <h3 className="tst-white-2 tst-mb-20 tst-fade-up tst-active">{f.heading_2 ?? t("facebookTitle")}</h3>
                             <div className="tst-fade-up tst-active">
                               <p className="tst-text tst-text-lg tst-white-2 tst-mb-30">
-                                {t("facebookDescription")}
+                                {f.para_2 ?? t("facebookDescription")}
                               </p>
                             </div>
                             <a 
-                              href="https://www.facebook.com/profile.php?id=100078695683893" 
+                              href={f.link_href_1 ?? 'https://www.facebook.com/profile.php?id=100078695683893'} 
                               target="_blank" 
                               rel="noopener noreferrer"
                               className="tst-btn tst-btn-lg tst-btn-shadow tst-fade-up tst-active"
                               style={{backgroundColor: 'white', color: '#1877f2'}}
                             >
                               <i className="fab fa-facebook" style={{marginRight: '8px'}}></i>
-                              <span>{t("facebookButton")}</span>
+                              <span>{f.text_6 ?? t("facebookButton")}</span>
                             </a>
                           </div>
                         </div>
@@ -105,9 +108,9 @@ const LunchMenu = async () => {
                     <div className="tst-icon-frame tst-mb-15">
                       <i className="fas fa-calendar-day" style={{fontSize: '48px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15">{t("dailyUpdate")}</h5>
+                    <h5 className="tst-mb-15">{f.heading_3 ?? t("dailyUpdate")}</h5>
                     <p className="tst-text">
-                      {t("dailyUpdateDesc")}
+                      {f.para_3 ?? t("dailyUpdateDesc")}
                     </p>
                   </div>
                 </div>
@@ -116,9 +119,9 @@ const LunchMenu = async () => {
                     <div className="tst-icon-frame tst-mb-15">
                       <i className="fas fa-utensils" style={{fontSize: '48px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15">{t("freshlyMade")}</h5>
+                    <h5 className="tst-mb-15">{f.heading_4 ?? t("freshlyMade")}</h5>
                     <p className="tst-text">
-                      {t("freshlyMadeDesc")}
+                      {f.para_4 ?? t("freshlyMadeDesc")}
                     </p>
                   </div>
                 </div>
@@ -127,9 +130,9 @@ const LunchMenu = async () => {
                     <div className="tst-icon-frame tst-mb-15">
                       <i className="fas fa-tags" style={{fontSize: '48px', color: '#f39c12'}}></i>
                     </div>
-                    <h5 className="tst-mb-15">{t("specialPrices")}</h5>
+                    <h5 className="tst-mb-15">{f.heading_5 ?? t("specialPrices")}</h5>
                     <p className="tst-text">
-                      {t("specialPricesDesc")}
+                      {f.para_5 ?? t("specialPricesDesc")}
                     </p>
                   </div>
                 </div>
@@ -139,15 +142,15 @@ const LunchMenu = async () => {
                 <div className="col-lg-8">
                   <div className="text-center">
                     <div className="tst-separator tst-mb-30"></div>
-                    <h5 className="tst-mb-15">{t("lunchHoursTitle")}</h5>
+                    <h5 className="tst-mb-15">{f.heading_6 ?? t("lunchHoursTitle")}</h5>
                     <p className="tst-text tst-mb-15">
-                      {t("lunchHoursValue")}
+                      {f.para_6 ?? t("lunchHoursValue")}
                     </p>
                     <p className="tst-text">
-                      {t("reservations")} <a href={reservationsPhoneHref} style={{color: '#05232B', fontWeight: '600'}}>{reservationsPhone}</a>
+                      {f.para_7 ?? t("reservations")} <a href={reservationsPhoneHref} style={{color: '#05232B', fontWeight: '600'}}>{reservationsPhone}</a>
                     </p>
                     <p className="tst-text">
-                      Телефон за поръчки: <a href={ordersPhoneHref} style={{color: '#05232B', fontWeight: '600'}}>{ordersPhone}</a>
+                      {f.para_8 ?? 'Телефон за поръчки:'} <a href={ordersPhoneHref} style={{color: '#05232B', fontWeight: '600'}}>{ordersPhone}</a>
                     </p>
                   </div>
                 </div>

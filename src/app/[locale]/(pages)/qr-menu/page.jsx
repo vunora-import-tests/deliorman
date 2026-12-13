@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 
 import PageBanner from "@components/PageBanner";
 import QRMenuTool from "@components/menu/qr/QRMenuTool";
+import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { getLocale } from "next-intl/server";
 
 export async function generateMetadata() {
   const t = await getTranslations("qrMenu");
@@ -15,18 +17,23 @@ export async function generateMetadata() {
 }
 
 const QRMenuPage = async () => {
+  const { data: cmsPage } = await fetchPage("qr-menu", vunoraLocale(await getLocale()));
+  const f = readFields(cmsPage);
   const t = await getTranslations("qrMenu");
 
-  return (
-    <>
+  const sections = {
+    tst_dynamic_banner: (f) => (
+      /* vunora-anchor: fragment[0]/div[0] */
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
-          pageTitle={t("title")}
-          description={t("description")}
-          breadTitle={t("title")}
+          pageTitle={f.text_1 ?? t("title")}
+          description={f.text_2 ?? t("description")}
+          breadTitle={f.text_3 ?? t("title")}
         />
       </div>
-
+    ),
+    tst_dynamic_content: (f) => (
+      /* vunora-anchor: fragment[0]/div[1] */
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -36,6 +43,11 @@ const QRMenuPage = async () => {
           </div>
         </div>
       </div>
+    ),
+  }
+  return (
+    <>
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 };

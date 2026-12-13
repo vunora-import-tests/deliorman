@@ -9,8 +9,11 @@ import PageBanner from "@components/PageBanner";
 import DecorationGallery from "@components/sections/DecorationGallery";
 
 import { getCateringServicesContent } from "./content";
+import { fetchPageClient, useFields, readVunoraVisitorId, vunoraLocale } from "../../../../lib/vunora";
 
 const CateringServices = () => {
+  const { data: cmsPage } = fetchPageClient("catering-services", { locale: vunoraLocale(useLocale()), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const locale = useLocale();
   const content = getCateringServicesContent(locale);
   const [imageError, setImageError] = useState(false);
@@ -19,9 +22,9 @@ const CateringServices = () => {
     <>
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner
-          pageTitle={content.banner.pageTitle}
-          description={content.banner.description}
-          breadTitle={content.banner.breadTitle}
+          pageTitle={f.content_banner_page_title_1 ?? content.banner.pageTitle}
+          description={f.content_banner_description_1 ?? content.banner.description}
+          breadTitle={f.content_banner_bread_title_1 ?? content.banner.breadTitle}
         />
       </div>
 
@@ -34,10 +37,10 @@ const CateringServices = () => {
                   <div className="text-center tst-mb-60">
                     <div className="tst-suptitle tst-suptitle-center tst-mb-15" style={{ color: "#f39c12" }}>
                       <i className="fas fa-concierge-bell" style={{ marginRight: "8px" }}></i>
-                      {content.intro.eyebrow}
+                      {f.content_intro_eyebrow_1 ?? content.intro.eyebrow}
                     </div>
-                    <h3 className="tst-mb-30">{content.intro.title}</h3>
-                    <p className="tst-text tst-text-lg">{content.intro.description}</p>
+                    <h3 className="tst-mb-30">{f.content_intro_title_1 ?? content.intro.title}</h3>
+                    <p className="tst-text tst-text-lg">{f.content_intro_description_1 ?? content.intro.description}</p>
                   </div>
                 </div>
               </div>
@@ -69,7 +72,7 @@ const CateringServices = () => {
                     ) : (
                       <Image
                         src="/img/indoor_footage/IMG_93.webp"
-                        alt={content.main.imageAlt}
+                        alt={f.content_main_image_alt_1 ?? content.main.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         style={{ objectFit: "cover" }}
@@ -81,12 +84,12 @@ const CateringServices = () => {
                 <div className="col-lg-6 tst-mb-30">
                   <div className="tst-suptitle tst-mb-15" style={{ color: "#f39c12" }}>
                     <i className="fas fa-truck" style={{ marginRight: "8px" }}></i>
-                    {content.main.eyebrow}
+                    {f.content_main_eyebrow_1 ?? content.main.eyebrow}
                   </div>
                   <h4 className="tst-mb-20" style={{ color: "#05232B" }}>
-                    {content.main.title}
+                    {f.content_main_title_1 ?? content.main.title}
                   </h4>
-                  <p className="tst-text tst-mb-30">{content.main.description}</p>
+                  <p className="tst-text tst-mb-30">{f.content_main_description_1 ?? content.main.description}</p>
 
                   <div className="row catering-list-group">
                     {content.features.map((feature) => (
@@ -150,9 +153,9 @@ const CateringServices = () => {
                   >
                     <i className="fas fa-phone-volume" style={{ fontSize: "64px", color: "#f39c12", marginBottom: "20px" }}></i>
                     <h4 className="tst-mb-20" style={{ color: "#04161B" }}>
-                      {content.cta.title}
+                      {f.content_cta_title_1 ?? content.cta.title}
                     </h4>
-                    <p className="tst-text tst-text-lg tst-mb-30">{content.cta.description}</p>
+                    <p className="tst-text tst-text-lg tst-mb-30">{f.content_cta_description_1 ?? content.cta.description}</p>
                     <Link
                       href="/reservation"
                       style={{
@@ -177,7 +180,7 @@ const CateringServices = () => {
                       }}
                     >
                       <i className="fas fa-calendar" style={{ marginRight: "10px" }}></i>
-                      {content.cta.reserve}
+                      {f.content_cta_reserve_1 ?? content.cta.reserve}
                     </Link>
                     <div style={{ display: "flex", width: "1em", height: "1em" }}></div>
                     <Link
@@ -204,11 +207,11 @@ const CateringServices = () => {
                       }}
                     >
                       <i className="fas fa-list" style={{ marginRight: "10px" }}></i>
-                      {content.cta.menu}
+                      {f.content_cta_menu_1 ?? content.cta.menu}
                     </Link>
                     <p className="tst-text tst-mt-30" style={{ fontSize: "18px", fontWeight: "600", color: "#04161B" }}>
                       <i className="fas fa-phone" style={{ marginRight: "8px", color: "#f39c12" }}></i>
-                      {content.cta.phone}
+                      {f.content_cta_phone_1 ?? content.cta.phone}
                     </p>
                   </div>
                 </div>

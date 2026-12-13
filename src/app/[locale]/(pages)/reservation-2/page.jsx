@@ -12,6 +12,7 @@ import ReservationOpenTableSection from "@components/sections/ReservationOpenTab
 import { buildAlternates } from "@/src/i18n/seo";
 
 import { getLegacyPageCopy } from "../pageCopy";
+import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -31,20 +32,26 @@ export async function generateMetadata() {
 }
 
 const Reservation2 = async () => {
+  const { data: cmsPage } = await fetchPage("reservation-2", vunoraLocale(await getLocale()));
+  const f = readFields(cmsPage);
   const locale = await getLocale();
   const copy = getLegacyPageCopy("reservation2", locale);
 
-  return (
-    <>
-        <div id="tst-dynamic-banner" className="tst-dynamic-banner">
+  const sections = {
+    tst_dynamic_banner: (f) => (
+      /* vunora-anchor: fragment[0]/div[0] */
+      <div id="tst-dynamic-banner" className="tst-dynamic-banner">
             <PageBanner
-              pageTitle={copy.pageTitle}
-              description={copy.pageDescription}
-              breadTitle={copy.breadTitle}
+              pageTitle={f.page_title_1 ?? copy.pageTitle}
+              description={f.page_description_1 ?? copy.pageDescription}
+              breadTitle={f.bread_title_1 ?? copy.breadTitle}
               showMap={1}
             />
         </div>
-        <div id="tst-dynamic-content" className="tst-dynamic-content">
+    ),
+    tst_dynamic_content: (f) => (
+      /* vunora-anchor: fragment[0]/div[1] */
+      <div id="tst-dynamic-content" className="tst-dynamic-content">
             <div className="tst-content-frame">
                 <div className="tst-content-box">
                     <div className="container tst-p-60-60">
@@ -58,6 +65,11 @@ const Reservation2 = async () => {
                 </div>
             </div>
         </div>
+    ),
+  }
+  return (
+    <>
+        <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 };

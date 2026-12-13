@@ -3,33 +3,25 @@
 import Image from "next/image";
 import AppData from "@data/app.json";
 import { getOrdersPhoneDisplay, getOrdersPhoneHref, getReservationsPhoneDisplay, getReservationsPhoneHref } from "@library/siteContact";
+import { fetchPageClient, useFields, readVunoraVisitorId, VunoraSections } from "../../lib/vunora";
+import { useLocale } from "next-intl";
 
 export default function OfflinePage() {
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "var(--color-bg, #fcfcfc)",
-        color: "var(--color-text, #1a2f33)",
-        textAlign: "center",
-        padding: "2rem",
-        fontFamily: "var(--font-josefin_sans), sans-serif",
-      }}
-    >
-      {/* Logo */}
+  const { data: cmsPage } = fetchPageClient("offline", { locale: useLocale(), visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const sections = {
+    image: (f) => (
+      /* vunora-anchor: div[0]/image[0] */
       <Image
         src="/img/logo.webp"
-        alt={AppData.header.logo.alt}
+        alt={f.app_data_header_logo_alt_1 ?? AppData.header.logo.alt}
         width={180}
         height={60}
         style={{ marginBottom: "2rem", maxWidth: "80vw", height: "auto" }}
       />
-
-      {/* Offline icon */}
+    ),
+    section: (f) => (
+      /* vunora-anchor: div[0]/div[0] */
       <div
         style={{
           fontSize: "3rem",
@@ -40,7 +32,9 @@ export default function OfflinePage() {
       >
         📡
       </div>
-
+    ),
+    section_2: (f) => (
+      /* vunora-anchor: div[0]/h1[0] */
       <h1
         style={{
           fontSize: "1.8rem",
@@ -49,9 +43,11 @@ export default function OfflinePage() {
           fontFamily: "var(--font-playfair_display), serif",
         }}
       >
-        Няма интернет връзка
+        {f.heading_1 ?? 'Няма интернет връзка'}
       </h1>
-
+    ),
+    section_3: (f) => (
+      /* vunora-anchor: div[0]/p[0] */
       <p
         style={{
           fontSize: "1.1rem",
@@ -61,11 +57,11 @@ export default function OfflinePage() {
           opacity: 0.8,
         }}
       >
-        В момента нямате връзка с интернет. Моля, проверете мрежовата си
-        настройка и опитайте отново.
+        {f.para_1 ?? 'В момента нямате връзка с интернет. Моля, проверете мрежовата си настройка и опитайте отново.'}
       </p>
-
-      {/* Retry button */}
+    ),
+    section_4: (f) => (
+      /* vunora-anchor: div[0]/button[0] */
       <button
         onClick={() => window.location.reload()}
         style={{
@@ -83,10 +79,11 @@ export default function OfflinePage() {
         onMouseOver={(e) => (e.currentTarget.style.opacity = "0.85")}
         onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
       >
-        Опитай отново
+        {f.button_label_1 ?? 'Опитай отново'}
       </button>
-
-      {/* Contact info */}
+    ),
+    section_5: (f) => (
+      /* vunora-anchor: div[0]/div[1] */
       <div
         style={{
           borderTop: "1px solid var(--color-border, #e5ebef)",
@@ -97,10 +94,10 @@ export default function OfflinePage() {
         }}
       >
         <p style={{ marginBottom: "0.25rem" }}>
-          Можете да ни се обадите директно:
+          {f.para_2 ?? 'Можете да ни се обадите директно:'}
         </p>
         <p style={{ marginBottom: "0.25rem" }}>
-          Телефон за поръчки:{" "}
+          {f.para_3 ?? 'Телефон за поръчки:'}{" "}
           <a
             href={getOrdersPhoneHref()}
             style={{
@@ -113,7 +110,7 @@ export default function OfflinePage() {
           </a>
         </p>
         <p style={{ marginBottom: "0.25rem" }}>
-          Телефон за резервации:{" "}
+          {f.para_4 ?? 'Телефон за резервации:'}{" "}
           <a
             href={getReservationsPhoneHref()}
             style={{
@@ -126,9 +123,31 @@ export default function OfflinePage() {
           </a>
         </p>
         <p style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
-          с. Самуил, ул. &quot;Хаджи Димитър&quot; №6, обл. Разград
+          {f.para_5 ?? 'с. Самуил, ул. "Хаджи Димитър" №6, обл. Разград'}
         </p>
       </div>
+    ),
+  }
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "var(--color-bg, #fcfcfc)",
+        color: "var(--color-text, #1a2f33)",
+        textAlign: "center",
+        padding: "2rem",
+        fontFamily: "var(--font-josefin_sans), sans-serif",
+      }}
+    >
+      {/* Logo */}
+      {/* Offline icon */}
+      {/* Retry button */}
+      {/* Contact info */}
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['image', 'section', 'section_2', 'section_3', 'section_4', 'section_5']} />
     </div>
   );
 }

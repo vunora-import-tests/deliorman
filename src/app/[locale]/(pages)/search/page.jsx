@@ -7,6 +7,7 @@ import Sidebar from "@components/Sidebar";
 import MenuSearch from "@components/search/MenuSearch";
 import { buildAlternates } from "@/src/i18n/seo";
 import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 function normalizeDiacritics(str) {
   if (!str) return "";
@@ -83,7 +84,7 @@ export async function generateMetadata() {
 }
 
 export default async function Search({ searchParams }) {
-  const { data: cmsPage } = await fetchPage("search", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("search", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const t = await getTranslations("searchPage");
   const locale = await getLocale();

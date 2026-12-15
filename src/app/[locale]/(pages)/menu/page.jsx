@@ -11,6 +11,7 @@ import MenuFiltered from "@components/menu/MenuFiltered";
 import MenuAIAssistant from "@components/menu/ai/MenuAIAssistant";
 import { buildAlternates } from "@/src/i18n/seo";
 import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const t = await getTranslations("meta");
@@ -28,7 +29,7 @@ export async function generateMetadata() {
 }
 
 const Menu1 = async () => {
-  const { data: cmsPage } = await fetchPage("menu", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("menu", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const [t, locale] = await Promise.all([
     getTranslations("menu"),

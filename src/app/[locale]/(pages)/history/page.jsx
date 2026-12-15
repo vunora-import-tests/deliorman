@@ -14,6 +14,7 @@ import { buildAlternates } from "@/src/i18n/seo";
 
 import { getLegacyPageCopy } from "../pageCopy";
 import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -33,7 +34,7 @@ export async function generateMetadata() {
 }
 
 async function History() {
-  const { data: cmsPage } = await fetchPage("history", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("history", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const locale = await getLocale();
   const copy = getLegacyPageCopy("history", locale);

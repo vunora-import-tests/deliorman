@@ -830,11 +830,8 @@ type FieldProxy = {
   language_switcher_tr_name_1?: string
   link_href_1?: string
   masa_category_bar_nav_aria_label_1?: string
-  masa_client_button_label_1?: string
   masa_client_link_href_1?: string
   masa_client_link_label_1?: string
-  masa_client_text_1?: string
-  masa_client_text_2?: string
   masa_drawer_button_label_1?: string
   masa_drawer_text_1?: string
   masa_drawer_text_2?: string
@@ -845,7 +842,30 @@ type FieldProxy = {
   masa_drawer_text_7?: string
   masa_masthead_button_label_1?: string
   masa_masthead_text_1?: string
+  masa_menu_list_text_1?: string
   masa_session_overlay_text_1?: string
+  masa_taste_wizard_button_aria_label_1?: string
+  masa_taste_wizard_text_1?: string
+  masa_taste_wizard_text_10?: string
+  masa_taste_wizard_text_11?: string
+  masa_taste_wizard_text_12?: string
+  masa_taste_wizard_text_13?: string
+  masa_taste_wizard_text_14?: string
+  masa_taste_wizard_text_15?: string
+  masa_taste_wizard_text_16?: string
+  masa_taste_wizard_text_17?: string
+  masa_taste_wizard_text_18?: string
+  masa_taste_wizard_text_19?: string
+  masa_taste_wizard_text_2?: string
+  masa_taste_wizard_text_20?: string
+  masa_taste_wizard_text_21?: string
+  masa_taste_wizard_text_3?: string
+  masa_taste_wizard_text_4?: string
+  masa_taste_wizard_text_5?: string
+  masa_taste_wizard_text_6?: string
+  masa_taste_wizard_text_7?: string
+  masa_taste_wizard_text_8?: string
+  masa_taste_wizard_text_9?: string
   menu_categories_allergens_1?: string
   menu_categories_beer_cider_other_drinks_1?: string
   menu_categories_burgers_1?: string
@@ -951,7 +971,6 @@ type FieldProxy = {
   nav_reservation_1?: string
   nav_search_title_1?: string
   page_description_1?: string
-  page_sub_title_1?: string
   page_title_1?: string
   para_1?: string
   para_2?: string
@@ -1067,6 +1086,9 @@ type FieldProxy = {
   serviceitem_content_4?: string
   serviceitem_content_5?: string
   serviceitem_content_6?: string
+  serviceitem_content_7?: string
+  serviceitem_content_8?: string
+  serviceitem_content_9?: string
   serviceitem_image_1?: string
   serviceitem_image_2?: string
   serviceitem_image_3?: string
@@ -1121,7 +1143,6 @@ type FieldProxy = {
   text_14?: string
   text_15?: string
   text_16?: string
-  text_17?: string
   text_18?: string
   text_19?: string
   text_2?: string
@@ -4178,26 +4199,4 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "bg"
-vunoraFollowDefault.pages = {"history":["text_1","text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"onepage":["text_1","text_2","text_3"],"search":["heading_2"],"services":["serviceitem_content_1","serviceitem_content_2","serviceitem_button_1","serviceitem_image_1","serviceitem_image_2","serviceitem_content_3","serviceitem_content_4","serviceitem_button_2","serviceitem_image_3","serviceitem_image_4","serviceitem_content_5","serviceitem_content_6","serviceitem_button_3","serviceitem_image_5","serviceitem_image_6"],"special-days":["para_2","para_3"],"table":["masa_category_bar_nav_aria_label_1","masa_client_text_1","masa_client_link_href_1","masa_client_link_label_1","masa_client_text_2","masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4","para_5"]}
-
-// The site's next-intl words (the "Site text" block), registered for click-to-edit in a preview only.
-const VUNORA_SITE_DICTIONARY_KEY = "6e6db8865f0d3953"
-let vunoraSiteDictionaryRead = ''
-function vunoraRegisterSiteDictionary(): void {
-  if (!isVunoraPreview() || !API_URL || !WEBSITE_ID) return
-  const url =
-    `${API_URL}/api/vunora/shared-block?websiteId=${encodeURIComponent(WEBSITE_ID)}&key=${encodeURIComponent(VUNORA_SITE_DICTIONARY_KEY)}` + '&locale=' + encodeURIComponent(vunoraLocale(document.documentElement.lang))
-  if (url === vunoraSiteDictionaryRead) return
-  vunoraSiteDictionaryRead = url
-  vunoraReadJson<VunoraSharedBlock>(url).then(
-    (block) => { if (url === vunoraSiteDictionaryRead) __vunoraRegisterSharedFieldMap(block) },
-    () => { if (url === vunoraSiteDictionaryRead) vunoraSiteDictionaryRead = '' },
-  )
-}
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vunoraRegisterSiteDictionary, { once: true })
-  else vunoraRegisterSiteDictionary()
-  if (isVunoraPreview() && typeof MutationObserver !== 'undefined') {
-    new MutationObserver(vunoraRegisterSiteDictionary).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
-  }
-}
+vunoraFollowDefault.pages = {"history":["text_1","text_3","text_4","text_2","text_6","text_7","text_5","text_9","text_10","text_8","text_12","text_13","text_11","text_15","text_16","text_14","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"services":["serviceitem_content_1","serviceitem_content_2","serviceitem_content_3","serviceitem_button_1","serviceitem_image_1","serviceitem_image_2","serviceitem_content_4","serviceitem_content_5","serviceitem_content_6","serviceitem_button_2","serviceitem_image_3","serviceitem_image_4","serviceitem_content_7","serviceitem_content_8","serviceitem_content_9","serviceitem_button_3","serviceitem_image_5","serviceitem_image_6"],"special-days":["para_2","para_3"],"table":["masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_text_1","masa_taste_wizard_text_2","masa_taste_wizard_text_3","masa_taste_wizard_text_4","masa_taste_wizard_text_5","masa_taste_wizard_text_6","masa_taste_wizard_text_7","masa_taste_wizard_text_8","masa_taste_wizard_text_9","masa_taste_wizard_text_10","masa_taste_wizard_text_11","masa_taste_wizard_text_12","masa_taste_wizard_text_13","masa_taste_wizard_text_14","masa_taste_wizard_text_15","masa_taste_wizard_text_16","masa_taste_wizard_text_17","masa_taste_wizard_text_18","masa_taste_wizard_text_19","masa_taste_wizard_text_20","masa_taste_wizard_text_21","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}

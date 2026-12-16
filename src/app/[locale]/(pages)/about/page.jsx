@@ -14,6 +14,7 @@ import CountersSection from "@components/sections/Counters";
 import CallToActionFourSection from "@components/sections/CallToActionFour";
 import { buildAlternates } from "@/src/i18n/seo";
 import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const t = await getTranslations("meta");
@@ -31,7 +32,7 @@ export async function generateMetadata() {
 }
 
 async function About() {
-  const { data: cmsPage } = await fetchPage("about", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("about", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const t = await getTranslations("about");
 

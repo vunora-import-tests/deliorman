@@ -243,7 +243,7 @@ export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {
               playClick(soundEnabled);
               setWizardOpen(true);
             }}
-            aria-label={f.masa_client_button_label_1 ?? t(locale, "wizardTitle")}
+            aria-label={t(locale, "wizardTitle")}
           >
             <Sparkles size={22} aria-hidden="true" />
           </button>

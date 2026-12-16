@@ -10,6 +10,7 @@ import PageBanner from "@components/PageBanner";
 import ContactInfoSection from "@components/sections/ContactInfo";
 import ContactFormSection from "@components/sections/ContactForm";
 import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const t = await getTranslations("meta");
@@ -27,7 +28,7 @@ export async function generateMetadata() {
 }
 
 const Contact = async () => {
-  const { data: cmsPage } = await fetchPage("contact", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("contact", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const t = await getTranslations("contact");
   const sections = {

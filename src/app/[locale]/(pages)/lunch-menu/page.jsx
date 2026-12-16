@@ -7,6 +7,7 @@ import NewSpecialtiesCTA from "@components/sections/NewSpecialtiesCTALazy";
 import { getOrdersPhoneDisplay, getOrdersPhoneHref, getReservationsPhoneDisplay, getReservationsPhoneHref } from "@library/siteContact";
 import { buildAlternates } from "@/src/i18n/seo";
 import { fetchPage, readFields, vunoraLocale } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -25,7 +26,7 @@ export async function generateMetadata() {
 }
 
 const LunchMenu = async () => {
-  const { data: cmsPage } = await fetchPage("lunch-menu", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("lunch-menu", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const t = await getTranslations("components.lunchMenu");
   const ordersPhone = getOrdersPhoneDisplay();

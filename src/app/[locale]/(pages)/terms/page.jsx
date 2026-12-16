@@ -6,6 +6,7 @@ import PageBanner from "@components/PageBanner";
 
 import { getTermsContent } from "./content";
 import { fetchPage, readFields, vunoraLocale } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -25,7 +26,7 @@ export async function generateMetadata() {
 }
 
 export default async function TermsPage() {
-  const { data: cmsPage } = await fetchPage("terms", vunoraLocale(await getLocale()));
+  const { data: cmsPage } = await fetchPage("terms", vunoraLocale(await getLocale()), ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const locale = await getLocale();
   const content = getTermsContent(locale);

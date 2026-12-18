@@ -44,7 +44,7 @@ const Reservation2 = async () => {
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
             <PageBanner
               pageTitle={f.page_title_1 ?? copy.pageTitle}
-              description={f.page_description_1 ?? copy.pageDescription}
+              description={copy.pageDescription}
               breadTitle={f.bread_title_1 ?? copy.breadTitle}
               showMap={1}
             />

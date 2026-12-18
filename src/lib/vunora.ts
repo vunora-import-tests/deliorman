@@ -841,11 +841,31 @@ type FieldProxy = {
   masa_drawer_text_6?: string
   masa_masthead_button_label_1?: string
   masa_masthead_text_1?: string
+  masa_menu_list_text_1?: string
+  masa_session_overlay_text_1?: string
+  masa_taste_wizard_bg_assistant_name_1?: string
+  masa_taste_wizard_bg_assistant_status_1?: string
   masa_taste_wizard_bg_clear_1?: string
+  masa_taste_wizard_bg_free_subtitle_1?: string
+  masa_taste_wizard_bg_free_title_1?: string
+  masa_taste_wizard_bg_header_kicker_1?: string
+  masa_taste_wizard_bg_loading_1?: string
+  masa_taste_wizard_bg_matched_1?: string
+  masa_taste_wizard_bg_remaining_1?: string
+  masa_taste_wizard_bg_submit_1?: string
+  masa_taste_wizard_bg_tip_1?: string
   masa_taste_wizard_bg_total_1?: string
   masa_taste_wizard_bg_try_another_1?: string
+  masa_taste_wizard_bg_understood_1?: string
   masa_taste_wizard_button_aria_label_1?: string
   masa_taste_wizard_text_1?: string
+  masa_taste_wizard_text_10?: string
+  masa_taste_wizard_text_11?: string
+  masa_taste_wizard_text_12?: string
+  masa_taste_wizard_text_13?: string
+  masa_taste_wizard_text_14?: string
+  masa_taste_wizard_text_15?: string
+  masa_taste_wizard_text_16?: string
   masa_taste_wizard_text_2?: string
   masa_taste_wizard_text_3?: string
   masa_taste_wizard_text_4?: string
@@ -853,6 +873,7 @@ type FieldProxy = {
   masa_taste_wizard_text_6?: string
   masa_taste_wizard_text_7?: string
   masa_taste_wizard_text_8?: string
+  masa_taste_wizard_text_9?: string
   menu_categories_allergens_1?: string
   menu_categories_beer_cider_other_drinks_1?: string
   menu_categories_burgers_1?: string
@@ -1079,6 +1100,12 @@ type FieldProxy = {
   serviceitem_image_1?: string
   serviceitem_image_2?: string
   serviceitem_image_3?: string
+  serviceitem_link_1?: string
+  serviceitem_link_2?: string
+  serviceitem_link_3?: string
+  serviceitem_url_1?: string
+  serviceitem_url_2?: string
+  serviceitem_url_3?: string
   specialties_items_0_image_1?: string
   specialties_items_0_price_1?: string
   specialties_items_0_text_1?: string
@@ -1127,6 +1154,7 @@ type FieldProxy = {
   text_14?: string
   text_15?: string
   text_16?: string
+  text_17?: string
   text_18?: string
   text_19?: string
   text_2?: string
@@ -4183,4 +4211,4 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "bg"
-vunoraFollowDefault.pages = {"history":["text_1","text_3","text_4","text_2","text_6","text_7","text_5","text_9","text_10","text_8","text_12","text_13","text_11","text_15","text_16","text_14","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"onepage":["menufiltered_heading_1","menufiltered_heading_2","menufiltered_heading_3"],"services":["serviceitem_content_1","serviceitem_content_2","serviceitem_button_1","serviceitem_image_1","serviceitem_content_3","serviceitem_content_4","serviceitem_button_2","serviceitem_image_2","serviceitem_content_5","serviceitem_content_6","serviceitem_button_3","serviceitem_image_3"],"special-days":["para_2","para_3"],"table":["masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_text_1","masa_taste_wizard_text_2","masa_taste_wizard_text_3","masa_taste_wizard_text_4","masa_taste_wizard_text_5","masa_taste_wizard_text_6","masa_taste_wizard_text_7","masa_taste_wizard_text_8","masa_taste_wizard_bg_clear_1","masa_taste_wizard_bg_try_another_1","masa_taste_wizard_bg_total_1","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}
+vunoraFollowDefault.pages = {"history":["text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"onepage":["text_1","text_2","text_3"],"services":["text_1","text_2","text_3","serviceitem_link_1","serviceitem_url_1","serviceitem_link_2","serviceitem_url_2","serviceitem_link_3","serviceitem_url_3"],"special-days":["para_2","para_3"],"table":["masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_text_1","masa_taste_wizard_text_2","masa_taste_wizard_text_3","masa_taste_wizard_text_4","masa_taste_wizard_text_5","masa_taste_wizard_text_6","masa_taste_wizard_text_7","masa_taste_wizard_text_8","masa_taste_wizard_text_9","masa_taste_wizard_text_10","masa_taste_wizard_text_11","masa_taste_wizard_text_12","masa_taste_wizard_text_13","masa_taste_wizard_text_14","masa_taste_wizard_text_15","masa_taste_wizard_text_16","masa_taste_wizard_bg_header_kicker_1","masa_taste_wizard_bg_assistant_name_1","masa_taste_wizard_bg_assistant_status_1","masa_taste_wizard_bg_free_title_1","masa_taste_wizard_bg_free_subtitle_1","masa_taste_wizard_bg_submit_1","masa_taste_wizard_bg_loading_1","masa_taste_wizard_bg_clear_1","masa_taste_wizard_bg_try_another_1","masa_taste_wizard_bg_understood_1","masa_taste_wizard_bg_matched_1","masa_taste_wizard_bg_tip_1","masa_taste_wizard_bg_total_1","masa_taste_wizard_bg_remaining_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}

@@ -49,7 +49,7 @@ async function History() {
     {
       "image": {
         "url": "/img/history/1.webp",
-        "alt": "img"
+        "alt": (f.text_2 ?? 'img')
       },
       "title": (f.text_3 ?? 'Our first, modest restaurant was founded'),
       "year": "1996",
@@ -58,7 +58,7 @@ async function History() {
     {
       "image": {
         "url": "/img/history/2.webp",
-        "alt": "img"
+        "alt": (f.text_5 ?? 'img')
       },
       "title": (f.text_6 ?? 'Oscar Numan has started cooking <br>for you'),
       "year": "2001",
@@ -67,7 +67,7 @@ async function History() {
     {
       "image": {
         "url": "/img/history/3.webp",
-        "alt": "img"
+        "alt": (f.text_8 ?? 'img')
       },
       "title": (f.text_9 ?? 'A new restaurant has been established in London'),
       "year": "2004",
@@ -76,7 +76,7 @@ async function History() {
     {
       "image": {
         "url": "/img/history/4.webp",
-        "alt": "img"
+        "alt": (f.text_11 ?? 'img')
       },
       "title": (f.text_12 ?? 'A new restaurant was opened in Paris'),
       "year": "2010",
@@ -85,7 +85,7 @@ async function History() {
     {
       "image": {
         "url": "/img/history/5.webp",
-        "alt": "img"
+        "alt": (f.text_14 ?? 'img')
       },
       "title": (f.text_15 ?? 'We got a <br>Michelin star'),
       "year": "2012",
@@ -94,7 +94,7 @@ async function History() {
     {
       "image": {
         "url": "/img/history/6.webp",
-        "alt": "img"
+        "alt": (f.text_17 ?? 'img')
       },
       "title": (f.text_18 ?? 'Established own address delivery'),
       "year": "2019",

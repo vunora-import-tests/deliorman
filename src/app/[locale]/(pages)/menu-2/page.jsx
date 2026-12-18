@@ -12,6 +12,8 @@ import MenuAIAssistant from "@components/menu/ai/MenuAIAssistant";
 import { buildAlternates } from "@/src/i18n/seo";
 
 import { getLegacyPageCopy } from "../pageCopy";
+import { fetchPage, readFields, vunoraLocale, VunoraSections } from "../../../../lib/vunora";
+import { cookies } from "next/headers";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -31,19 +33,24 @@ export async function generateMetadata() {
 }
 
 const Menu1 = async () => {
+  const { data: cmsPage } = await fetchPage("menu-2", vunoraLocale(await getLocale()), ((await cookies()).get("vunora_visitor_id") ?? (await cookies()).get("supercms_visitor_id"))?.value);
+  const f = readFields(cmsPage);
   const locale = await getLocale();
   const copy = getLegacyPageCopy("menu2", locale);
 
-  return (
-    <>
+  const sections = {
+    tst_dynamic_banner: (f) => (
+      /* vunora-anchor: fragment[0]/div[0] */
       <div id="tst-dynamic-banner" className="tst-dynamic-banner">
         <PageBanner 
-          pageTitle={copy.pageTitle}
+          pageTitle={f.page_title_1 ?? copy.pageTitle}
           description={copy.pageDescription}
-          breadTitle={copy.breadTitle}
+          breadTitle={f.bread_title_1 ?? copy.breadTitle}
         />
       </div>
-      
+    ),
+    tst_dynamic_content: (f) => (
+      /* vunora-anchor: fragment[0]/div[1] */
       <div id="tst-dynamic-content" className="tst-dynamic-content">
         <div className="tst-content-frame">
           <div className="tst-content-box">
@@ -61,6 +68,11 @@ const Menu1 = async () => {
         </div>
 
       </div>
+    ),
+  }
+  return (
+    <>
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['tst_dynamic_banner', 'tst_dynamic_content']} />
     </>
   );
 };

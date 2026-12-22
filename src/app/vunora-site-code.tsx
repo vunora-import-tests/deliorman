@@ -11,7 +11,7 @@ import { VunoraRuntime } from './vunora-runtime'
 import { VunoraOrganization } from '../lib/vunora'
 
 // Baked in by the importer; NEXT_PUBLIC_VUNORA_* env vars override for staging.
-const BAKED_API_URL = "https://vunora-app-44113998507.us-east4.run.app"
+const BAKED_API_URL = "https://vunora-app-732451081678.us-east4.run.app"
 // Site-scoped publishable read key, sent as `x-vunora-key`. Safe to ship:
 // read-only, this site only, revocable. Without one the slots render empty —
 // re-run the import, or approve the key-refresh pull request Vunora offers

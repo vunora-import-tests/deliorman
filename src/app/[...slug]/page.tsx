@@ -12,7 +12,7 @@ import CmsPageClient from './cms-page-client'
 // Auto-301: look up a renamed slug in Vunora's redirects collection.
 // Scoped to THIS site's website id; without one the lookup is skipped
 // entirely (an unscoped match could return another site's redirect).
-const __VUNORA_API_URL = process.env.NEXT_PUBLIC_VUNORA_API_URL ?? "https://vunora-app-44113998507.us-east4.run.app"
+const __VUNORA_API_URL = process.env.NEXT_PUBLIC_VUNORA_API_URL ?? "https://vunora-app-732451081678.us-east4.run.app"
 const __VUNORA_WEBSITE_ID = process.env.NEXT_PUBLIC_VUNORA_WEBSITE_ID ?? "17"
 // Site-scoped publishable read key, sent as `x-vunora-key`. Vunora REQUIRES
 // it on anonymous reads and derives the scope from it rather than from the

@@ -59,7 +59,7 @@ export function MasaDrawer({
             type="button"
             className={styles.drawerClose}
             onClick={onClose}
-            aria-label={f.masa_drawer_button_label_1 ?? t(locale, "closeMenu")}
+            aria-label={t(locale, "closeMenu")}
           >
             <X size={20} aria-hidden="true" />
           </button>

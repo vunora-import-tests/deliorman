@@ -44,6 +44,13 @@ const vunoraUseServerInsertedHtml: ((callback: () => React.ReactNode) => void) |
     ? (__vunoraNextNavigation as unknown as { useServerInsertedHTML?: (callback: () => React.ReactNode) => void })
         .useServerInsertedHTML
     : undefined
+const vunoraInsertedHtmlContext: React.Context<object | null> | undefined =
+  typeof window === 'undefined'
+    ? (__vunoraNextNavigation as unknown as { ServerInsertedHTMLContext?: React.Context<object | null> })
+        .ServerInsertedHTMLContext
+    : undefined
+type VunoraSeedsLeft = { ids: Map<string, boolean>; copies: Map<string, string> }
+const vunoraSeedsLeft = new WeakMap<object, VunoraSeedsLeft>()
 
 function vunoraSeedJson(value: unknown): string {
   return JSON.stringify(value ?? null)
@@ -52,16 +59,51 @@ function vunoraSeedJson(value: unknown): string {
     .replace(/\u2029/g, '\\u2029')
 }
 
+function vunoraSeedKey(json: string): string {
+  let a = 0x811c9dc5
+  let b = 0x9e3779b9
+  for (let i = 0; i < json.length; i++) {
+    const c = json.charCodeAt(i)
+    a = Math.imul(a ^ c, 0x01000193)
+    b = Math.imul(b + c, 0x5bd1e995)
+    b ^= b >>> 13
+  }
+  return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36) + '-' + json.length.toString(36)
+}
+
 function useVunoraSeedOut(id: string | undefined, value: unknown): void {
   if (!vunoraUseServerInsertedHtml) return
+  const request = vunoraInsertedHtmlContext ? React.useContext(vunoraInsertedHtmlContext) : null
   let sent = false
   vunoraUseServerInsertedHtml(() => {
     if (sent || id === undefined) return null
     sent = true
+    let json = vunoraSeedJson(value)
+    const drew = value !== null && value !== undefined
+    const marks: { 'data-vunora-seed-copy'?: string; 'data-vunora-seed-of'?: string } = {}
+    if (request) {
+      const left: VunoraSeedsLeft = vunoraSeedsLeft.get(request) ?? { ids: new Map<string, boolean>(), copies: new Map<string, string>() }
+      vunoraSeedsLeft.set(request, left)
+      if (left.ids.get(id) || (left.ids.has(id) && !drew)) return null
+      left.ids.set(id, drew)
+      const held = left.copies.get(json)
+      if (!drew) {
+      } else if (held !== undefined) {
+        marks['data-vunora-seed-of'] = held
+        json = 'null'
+      } else {
+        const key = vunoraSeedKey(json)
+        if (Array.from(left.copies.values()).indexOf(key) === -1) {
+          left.copies.set(json, key)
+          marks['data-vunora-seed-copy'] = key
+        }
+      }
+    }
     return React.createElement('script', {
       type: 'application/json',
       'data-vunora-seed': id,
-      dangerouslySetInnerHTML: { __html: vunoraSeedJson(value) },
+      ...marks,
+      dangerouslySetInnerHTML: { __html: json },
     })
   })
 }
@@ -727,6 +769,244 @@ type FieldProxy = {
   content_main_image_alt_1?: string
   content_main_title_1?: string
   content_updated_1?: string
+  data_about_button_label_1?: string
+  data_call_to_action_2_button_1_label_1?: string
+  data_call_to_action_2_button_2_label_1?: string
+  data_call_to_action_3_button_label_1?: string
+  data_call_to_action_button_1_label_1?: string
+  data_call_to_action_button_2_label_1?: string
+  data_counters_items_label_1?: string
+  data_counters_items_label_2?: string
+  data_counters_items_label_3?: string
+  data_counters_items_label_4?: string
+  data_features_items_title_1?: string
+  data_features_items_title_2?: string
+  data_features_items_title_3?: string
+  data_hero_hero_button_1_label_1?: string
+  data_hero_hero_button_2_label_1?: string
+  data_hero_hero_subtitle_1?: string
+  data_menu_categories_items_amount_10_1?: string
+  data_menu_categories_items_amount_10_2?: string
+  data_menu_categories_items_amount_10_3?: string
+  data_menu_categories_items_amount_10_4?: string
+  data_menu_categories_items_amount_10_5?: string
+  data_menu_categories_items_amount_10_6?: string
+  data_menu_categories_items_amount_10_7?: string
+  data_menu_categories_items_amount_10_8?: string
+  data_menu_categories_items_amount_11_1?: string
+  data_menu_categories_items_amount_11_2?: string
+  data_menu_categories_items_amount_11_3?: string
+  data_menu_categories_items_amount_11_4?: string
+  data_menu_categories_items_amount_11_5?: string
+  data_menu_categories_items_amount_12_1?: string
+  data_menu_categories_items_amount_12_10?: string
+  data_menu_categories_items_amount_12_11?: string
+  data_menu_categories_items_amount_12_12?: string
+  data_menu_categories_items_amount_12_13?: string
+  data_menu_categories_items_amount_12_2?: string
+  data_menu_categories_items_amount_12_3?: string
+  data_menu_categories_items_amount_12_4?: string
+  data_menu_categories_items_amount_12_5?: string
+  data_menu_categories_items_amount_12_6?: string
+  data_menu_categories_items_amount_12_7?: string
+  data_menu_categories_items_amount_12_8?: string
+  data_menu_categories_items_amount_12_9?: string
+  data_menu_categories_items_amount_13_1?: string
+  data_menu_categories_items_amount_13_10?: string
+  data_menu_categories_items_amount_13_11?: string
+  data_menu_categories_items_amount_13_12?: string
+  data_menu_categories_items_amount_13_13?: string
+  data_menu_categories_items_amount_13_14?: string
+  data_menu_categories_items_amount_13_15?: string
+  data_menu_categories_items_amount_13_16?: string
+  data_menu_categories_items_amount_13_17?: string
+  data_menu_categories_items_amount_13_18?: string
+  data_menu_categories_items_amount_13_2?: string
+  data_menu_categories_items_amount_13_3?: string
+  data_menu_categories_items_amount_13_4?: string
+  data_menu_categories_items_amount_13_5?: string
+  data_menu_categories_items_amount_13_6?: string
+  data_menu_categories_items_amount_13_7?: string
+  data_menu_categories_items_amount_13_8?: string
+  data_menu_categories_items_amount_13_9?: string
+  data_menu_categories_items_amount_14_1?: string
+  data_menu_categories_items_amount_14_10?: string
+  data_menu_categories_items_amount_14_11?: string
+  data_menu_categories_items_amount_14_12?: string
+  data_menu_categories_items_amount_14_13?: string
+  data_menu_categories_items_amount_14_14?: string
+  data_menu_categories_items_amount_14_15?: string
+  data_menu_categories_items_amount_14_2?: string
+  data_menu_categories_items_amount_14_3?: string
+  data_menu_categories_items_amount_14_4?: string
+  data_menu_categories_items_amount_14_5?: string
+  data_menu_categories_items_amount_14_6?: string
+  data_menu_categories_items_amount_14_7?: string
+  data_menu_categories_items_amount_14_8?: string
+  data_menu_categories_items_amount_14_9?: string
+  data_menu_categories_items_amount_15_1?: string
+  data_menu_categories_items_amount_15_10?: string
+  data_menu_categories_items_amount_15_11?: string
+  data_menu_categories_items_amount_15_12?: string
+  data_menu_categories_items_amount_15_13?: string
+  data_menu_categories_items_amount_15_14?: string
+  data_menu_categories_items_amount_15_15?: string
+  data_menu_categories_items_amount_15_16?: string
+  data_menu_categories_items_amount_15_17?: string
+  data_menu_categories_items_amount_15_18?: string
+  data_menu_categories_items_amount_15_2?: string
+  data_menu_categories_items_amount_15_3?: string
+  data_menu_categories_items_amount_15_4?: string
+  data_menu_categories_items_amount_15_5?: string
+  data_menu_categories_items_amount_15_6?: string
+  data_menu_categories_items_amount_15_7?: string
+  data_menu_categories_items_amount_15_8?: string
+  data_menu_categories_items_amount_15_9?: string
+  data_menu_categories_items_amount_1_1?: string
+  data_menu_categories_items_amount_1_10?: string
+  data_menu_categories_items_amount_1_11?: string
+  data_menu_categories_items_amount_1_12?: string
+  data_menu_categories_items_amount_1_2?: string
+  data_menu_categories_items_amount_1_3?: string
+  data_menu_categories_items_amount_1_4?: string
+  data_menu_categories_items_amount_1_5?: string
+  data_menu_categories_items_amount_1_6?: string
+  data_menu_categories_items_amount_1_7?: string
+  data_menu_categories_items_amount_1_8?: string
+  data_menu_categories_items_amount_1_9?: string
+  data_menu_categories_items_amount_2_1?: string
+  data_menu_categories_items_amount_2_2?: string
+  data_menu_categories_items_amount_2_3?: string
+  data_menu_categories_items_amount_2_4?: string
+  data_menu_categories_items_amount_2_5?: string
+  data_menu_categories_items_amount_2_6?: string
+  data_menu_categories_items_amount_3_1?: string
+  data_menu_categories_items_amount_3_10?: string
+  data_menu_categories_items_amount_3_11?: string
+  data_menu_categories_items_amount_3_12?: string
+  data_menu_categories_items_amount_3_2?: string
+  data_menu_categories_items_amount_3_3?: string
+  data_menu_categories_items_amount_3_4?: string
+  data_menu_categories_items_amount_3_5?: string
+  data_menu_categories_items_amount_3_6?: string
+  data_menu_categories_items_amount_3_7?: string
+  data_menu_categories_items_amount_3_8?: string
+  data_menu_categories_items_amount_3_9?: string
+  data_menu_categories_items_amount_4_1?: string
+  data_menu_categories_items_amount_4_10?: string
+  data_menu_categories_items_amount_4_11?: string
+  data_menu_categories_items_amount_4_14?: string
+  data_menu_categories_items_amount_4_15?: string
+  data_menu_categories_items_amount_4_2?: string
+  data_menu_categories_items_amount_4_3?: string
+  data_menu_categories_items_amount_4_4?: string
+  data_menu_categories_items_amount_4_5?: string
+  data_menu_categories_items_amount_4_6?: string
+  data_menu_categories_items_amount_4_7?: string
+  data_menu_categories_items_amount_4_8?: string
+  data_menu_categories_items_amount_4_9?: string
+  data_menu_categories_items_amount_5_1?: string
+  data_menu_categories_items_amount_5_2?: string
+  data_menu_categories_items_amount_5_3?: string
+  data_menu_categories_items_amount_5_4?: string
+  data_menu_categories_items_amount_5_5?: string
+  data_menu_categories_items_amount_5_6?: string
+  data_menu_categories_items_amount_5_7?: string
+  data_menu_categories_items_amount_6_1?: string
+  data_menu_categories_items_amount_6_10?: string
+  data_menu_categories_items_amount_6_2?: string
+  data_menu_categories_items_amount_6_3?: string
+  data_menu_categories_items_amount_6_4?: string
+  data_menu_categories_items_amount_6_5?: string
+  data_menu_categories_items_amount_6_6?: string
+  data_menu_categories_items_amount_6_7?: string
+  data_menu_categories_items_amount_6_8?: string
+  data_menu_categories_items_amount_6_9?: string
+  data_menu_categories_items_amount_7_1?: string
+  data_menu_categories_items_amount_7_2?: string
+  data_menu_categories_items_amount_7_3?: string
+  data_menu_categories_items_amount_7_4?: string
+  data_menu_categories_items_amount_7_5?: string
+  data_menu_categories_items_amount_7_6?: string
+  data_menu_categories_items_amount_7_7?: string
+  data_menu_categories_items_amount_7_8?: string
+  data_menu_categories_items_amount_7_9?: string
+  data_menu_categories_items_amount_8_1?: string
+  data_menu_categories_items_amount_8_2?: string
+  data_menu_categories_items_amount_8_3?: string
+  data_menu_categories_items_amount_9_1?: string
+  data_menu_categories_items_amount_9_2?: string
+  data_menu_categories_items_amount_9_3?: string
+  data_menu_categories_name_1?: string
+  data_menu_categories_name_10?: string
+  data_menu_categories_name_11?: string
+  data_menu_categories_name_12?: string
+  data_menu_categories_name_13?: string
+  data_menu_categories_name_14?: string
+  data_menu_categories_name_15?: string
+  data_menu_categories_name_16?: string
+  data_menu_categories_name_2?: string
+  data_menu_categories_name_3?: string
+  data_menu_categories_name_4?: string
+  data_menu_categories_name_5?: string
+  data_menu_categories_name_6?: string
+  data_menu_categories_name_7?: string
+  data_menu_categories_name_8?: string
+  data_menu_categories_name_9?: string
+  data_schedule_button_2_label_1?: string
+  data_schedule_items_label_1?: string
+  data_schedule_items_label_2?: string
+  data_schedule_subtitle_1?: string
+  data_sliders_hero_items_button_1_label_1?: string
+  data_sliders_hero_items_button_1_label_2?: string
+  data_sliders_hero_items_button_1_label_3?: string
+  data_sliders_hero_items_button_1_label_4?: string
+  data_sliders_hero_items_button_2_label_1?: string
+  data_sliders_hero_items_button_2_label_2?: string
+  data_sliders_hero_items_button_2_label_3?: string
+  data_sliders_hero_items_button_2_label_4?: string
+  data_team_items_name_1?: string
+  data_team_items_name_2?: string
+  data_team_items_name_3?: string
+  data_team_items_role_1?: string
+  data_team_items_role_2?: string
+  data_team_items_role_3?: string
+  data_testimonial_button_label_1?: string
+  data_testimonial_items_name_1?: string
+  data_testimonial_items_name_2?: string
+  data_testimonial_items_name_3?: string
+  data_testimonial_items_name_4?: string
+  data_testimonial_items_name_5?: string
+  data_testimonial_items_name_6?: string
+  data_testimonial_items_name_7?: string
+  data_testimonial_items_name_8?: string
+  data_testimonial_subtitle_1?: string
+  data_testimonials_description_1?: string
+  data_testimonials_items_date_1?: string
+  data_testimonials_items_date_2?: string
+  data_testimonials_items_date_3?: string
+  data_testimonials_items_date_4?: string
+  data_testimonials_items_date_5?: string
+  data_testimonials_items_date_6?: string
+  data_testimonials_items_date_7?: string
+  data_testimonials_items_date_8?: string
+  data_testimonials_items_name_1?: string
+  data_testimonials_items_name_2?: string
+  data_testimonials_items_name_3?: string
+  data_testimonials_items_name_4?: string
+  data_testimonials_items_name_5?: string
+  data_testimonials_items_name_6?: string
+  data_testimonials_items_name_7?: string
+  data_testimonials_items_name_8?: string
+  data_testimonials_items_text_1?: string
+  data_testimonials_items_text_2?: string
+  data_testimonials_items_text_3?: string
+  data_testimonials_items_text_4?: string
+  data_testimonials_items_text_5?: string
+  data_testimonials_items_text_6?: string
+  data_testimonials_items_text_7?: string
+  data_testimonials_items_text_8?: string
+  data_testimonials_subtitle_1?: string
   decoration_section_balloons_1?: string
   decoration_section_description_1?: string
   decoration_section_image_alt_1?: string
@@ -776,6 +1056,41 @@ type FieldProxy = {
   feedback_terms_label_1?: string
   feedback_widget_label_1?: string
   feedback_widget_title_1?: string
+  field_picture_in_about_1?: string
+  field_picture_in_features_1_item_1?: string
+  field_picture_in_features_1_item_2?: string
+  field_picture_in_features_1_item_3?: string
+  field_picture_in_hero_1?: string
+  field_picture_in_hero_1_item_1?: string
+  field_picture_in_hero_1_item_2?: string
+  field_picture_in_hero_1_item_3?: string
+  field_picture_in_hero_1_item_4?: string
+  field_picture_in_open_table_form_1?: string
+  field_picture_in_page_banner_1?: string
+  field_picture_in_promo_video_1?: string
+  field_picture_in_schedule_1?: string
+  field_picture_in_subscribe_1?: string
+  field_picture_in_team_1_item_1?: string
+  field_picture_in_team_1_item_2?: string
+  field_picture_in_team_1_item_3?: string
+  field_picture_in_testimonial_1_item_1?: string
+  field_picture_in_testimonial_1_item_2?: string
+  field_picture_in_testimonial_1_item_3?: string
+  field_picture_in_testimonial_1_item_4?: string
+  field_picture_in_testimonial_1_item_5?: string
+  field_picture_in_testimonial_1_item_6?: string
+  field_picture_in_testimonial_1_item_7?: string
+  field_picture_in_testimonial_1_item_8?: string
+  field_picture_on_the_catering_services_page_1?: string
+  field_picture_on_the_history_page_1_item_1?: string
+  field_picture_on_the_history_page_1_item_2?: string
+  field_picture_on_the_history_page_1_item_3?: string
+  field_picture_on_the_history_page_1_item_4?: string
+  field_picture_on_the_history_page_1_item_5?: string
+  field_picture_on_the_history_page_1_item_6?: string
+  field_picture_on_the_masa_masthead_page_1?: string
+  field_picture_on_the_offline_page_1?: string
+  field_picture_on_the_special_days_page_1?: string
   footer_about_text_1?: string
   footer_about_title_1?: string
   footer_address_label_1?: string
@@ -1170,6 +1485,9 @@ type FieldProxy = {
   text_7?: string
   text_8?: string
   text_9?: string
+  url_1?: string
+  url_2?: string
+  url_3?: string
 }
 
 export type VunoraGlobal = {
@@ -1249,6 +1567,7 @@ function vunoraStoreHook(subscribe: (onChange: () => void) => () => void, versio
 // ── The browser's first render draws what the server drew ────────────────
 const vunoraSeedIds = new WeakMap<object, string>()
 const vunoraSeedValues = new Map<string, unknown>()
+const vunoraSeedCopies = new Map<string, string>()
 
 function vunoraTagSeed(value: unknown, id: string): void {
   if (value !== null && typeof value === 'object') vunoraSeedIds.set(value, id)
@@ -1256,12 +1575,19 @@ function vunoraTagSeed(value: unknown, id: string): void {
 
 function vunoraSeedFor(id: string): unknown {
   if (typeof window === 'undefined' || typeof document === 'undefined') return undefined
-  if (!vunoraSeedValues.has(id)) {
+  if (vunoraSeedValues.get(id) == null) {
     document.querySelectorAll('script[data-vunora-seed]').forEach((el) => {
       const sid = el.getAttribute('data-vunora-seed')
-      if (!sid || vunoraSeedValues.has(sid)) return
+      const taken = sid ? vunoraSeedValues.get(sid) != null : false
+      const ownKey = el.getAttribute('data-vunora-seed-copy')
+      const namedKey = el.getAttribute('data-vunora-seed-of')
+      if (!sid || (taken && (!ownKey || vunoraSeedCopies.has(ownKey)))) return
+      const json = namedKey ? vunoraSeedCopies.get(namedKey) : el.textContent || ''
+      if (json === undefined) return
       try {
-        const value: unknown = JSON.parse(el.textContent || 'null')
+        const value: unknown = JSON.parse(json)
+        if (ownKey) vunoraSeedCopies.set(ownKey, json)
+        if (taken) return
         vunoraTagSeed(value, sid)
         vunoraSeedValues.set(sid, value)
       } catch {
@@ -1269,6 +1595,42 @@ function vunoraSeedFor(id: string): unknown {
     })
   }
   return vunoraSeedValues.get(id)
+}
+
+const VUNORA_SEED_WAIT_MS = 300
+const vunoraTagsArrive =
+  typeof window !== 'undefined' &&
+  typeof (__vunoraNextNavigation as unknown as { useServerInsertedHTML?: unknown }).useServerInsertedHTML === 'function'
+let vunoraSeedWait: Promise<void> | null = null
+let vunoraSeedsOverdue = -1
+function vunoraSeedLate(none: boolean): boolean {
+  if (!vunoraTagsArrive || document.readyState !== 'loading') return false
+  const held = vunoraSeedValues.size
+  const answered = !none || (vunoraInflight.size === 0 && vunoraFailures.size === 0)
+  if (answered && vunoraSeedsOverdue === held) return true
+  if (!vunoraSeedWait) {
+    vunoraSeedWait = new Promise<void>((resolve) => {
+      const end = (): void => {
+        observer.disconnect()
+        clearTimeout(timer)
+        document.removeEventListener('readystatechange', look)
+        vunoraSeedWait = null
+        resolve()
+      }
+      const look = (): void => {
+        vunoraSeedFor('') // reads every tag there is
+        if (vunoraSeedValues.size !== held || document.readyState !== 'loading') end()
+      }
+      const observer = new MutationObserver(look)
+      const timer = setTimeout(() => {
+        vunoraSeedsOverdue = held
+        end()
+      }, VUNORA_SEED_WAIT_MS)
+      observer.observe(document, { childList: true, subtree: true, characterData: true })
+      document.addEventListener('readystatechange', look)
+    })
+  }
+  throw vunoraSeedWait
 }
 
 const vunoraNoSubscribe = (): (() => void) => () => {}
@@ -1296,13 +1658,16 @@ const useVunoraHydrationView: <T>(value: T) => T =
         const hydrating = useVunoraHydrating()
         const instance = typeof vunoraReact18.useId === 'function' ? 'instance|' + vunoraReact18.useId() : undefined
         const id = hydrating && value !== null && typeof value === 'object' ? vunoraSeedIds.get(value as unknown as object) : undefined
+        const none = hydrating && (value === null || value === undefined)
         if (typeof window === 'undefined') {
           useVunoraSeedOut(id, value)
-          useVunoraSeedOut(id === undefined ? undefined : instance, value)
+          useVunoraSeedOut(id === undefined && !none ? undefined : instance, value)
           return id !== undefined && !VUNORA_SEEDS_PAGE ? (null as unknown as T) : value
         }
-        if (id === undefined) return value
-        const seeded = vunoraSeedFor(instance ?? id)
+        const own = id === undefined && !none ? undefined : (instance ?? id)
+        if (own === undefined) return value
+        const seeded = vunoraSeedFor(own)
+        if (seeded === undefined && vunoraSeedLate(none)) return value
         return (seeded === undefined ? null : seeded) as unknown as T
       }
     : function vunoraHydrationViewServer<T>(value: T): T {
@@ -1806,6 +2171,7 @@ export const useVunoraEditScope: (page: VunoraPage | null, sourceFile: string) =
   typeof window === 'undefined'
     ? function serverVunoraEditScope(): void {}
     : function useVunoraEditScopeClient(page: VunoraPage | null, sourceFile: string): void {
+        useVunoraContentStore()
         const editRef = page && page.id ? `pages:${page.id}` : null
         React.useEffect(() => {
           if (!editRef || !sourceFile || !isVunoraPreview()) return
@@ -2282,13 +2648,19 @@ const useDraftSections: (pageId: string | undefined, initial: unknown) => unknow
   return draft === undefined ? initial : draft
 }
 
+const useVunoraSectionsPage: (page: VunoraPage | null) => VunoraPage | null = VUNORA_SEEDS_PAGE
+  ? function vunoraSeededPage(page: VunoraPage | null): VunoraPage | null {
+      return page
+    }
+  : useVunoraHydrationView
+
 export function VunoraSections(props: {
   page: VunoraPage | null
   fields?: FieldProxy
   sections: VunoraSectionMap
   fallback: string[]
 }): React.ReactElement {
-  const live = useLivePreview(props.page)
+  const live = useLivePreview(useVunoraSectionsPage(props.page))
   const pageId = live && live.id !== undefined && live.id !== null ? String(live.id) : undefined
   const list = useDraftSections(pageId, live?.sections)
   const instances = resolveVunoraSections(list, Object.keys(props.sections), props.fallback)
@@ -4318,7 +4690,7 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "bg"
-vunoraFollowDefault.pages = {"history":["text_3","text_4","text_6","text_7","text_9","text_10","text_12","text_13","text_15","text_16","text_18","text_19","text_2","text_5","text_8","text_11","text_14","text_17"],"lunch-menu":["link_href_1","para_8"],"onepage":["text_1","text_2","text_3"],"services":["text_1","text_2","text_3","serviceitem_link_1","serviceitem_alt_1","text_4","text_5","text_6","serviceitem_link_2","serviceitem_alt_2","text_7","text_8","text_9","serviceitem_link_3","serviceitem_alt_3"],"special-days":["para_2","para_3"],"table":["masa_category_bar_nav_aria_label_1","masa_client_link_href_1","masa_client_link_label_1","masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_text_1","masa_taste_wizard_text_2","masa_taste_wizard_text_3","masa_taste_wizard_text_4","masa_taste_wizard_text_5","masa_taste_wizard_text_6","masa_taste_wizard_text_7","masa_taste_wizard_text_8","masa_taste_wizard_text_9","masa_taste_wizard_text_10","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}
+vunoraFollowDefault.pages = {"history":["text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"services":["text_1","text_2","text_3","url_1","text_4","url_2","url_3"],"special-days":["para_2","para_3"],"table":["masa_category_bar_nav_aria_label_1","masa_client_link_href_1","masa_client_link_label_1","masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}
 
 // The site's next-intl words (the "Site text" block), registered for click-to-edit in a preview only.
 const VUNORA_SITE_DICTIONARY_KEY = "6e6db8865f0d3953"

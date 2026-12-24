@@ -126,6 +126,20 @@
       ]
     },
     {
+      "name": "Закуски",
+      "slug": "breakfast",
+      "subtitle": "За добро утро",
+      "description": "Пресни закуски всяка сутрин",
+      "items": [
+        {
+          "title": "Баница",
+          "amount": "180 g",
+          "price": 2.5,
+          "text": ""
+        }
+      ]
+    },
+    {
       "name": "Аламинути",
       "slug": "hot-appetizers",
       "subtitle": "Топли любими",

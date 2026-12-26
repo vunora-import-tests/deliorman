@@ -862,6 +862,7 @@ type FieldProxy = {
   data_menu_categories_items_amount_15_7?: string
   data_menu_categories_items_amount_15_8?: string
   data_menu_categories_items_amount_15_9?: string
+  data_menu_categories_items_amount_17_1?: string
   data_menu_categories_items_amount_1_1?: string
   data_menu_categories_items_amount_1_10?: string
   data_menu_categories_items_amount_1_11?: string
@@ -945,6 +946,7 @@ type FieldProxy = {
   data_menu_categories_name_14?: string
   data_menu_categories_name_15?: string
   data_menu_categories_name_16?: string
+  data_menu_categories_name_17?: string
   data_menu_categories_name_2?: string
   data_menu_categories_name_3?: string
   data_menu_categories_name_4?: string
@@ -1417,12 +1419,24 @@ type FieldProxy = {
   serviceitem_content_4?: string
   serviceitem_content_5?: string
   serviceitem_content_6?: string
+  serviceitem_description_1?: string
+  serviceitem_description_2?: string
+  serviceitem_description_3?: string
   serviceitem_image_1?: string
   serviceitem_image_2?: string
   serviceitem_image_3?: string
+  serviceitem_label_1?: string
+  serviceitem_label_2?: string
+  serviceitem_label_3?: string
   serviceitem_link_1?: string
   serviceitem_link_2?: string
   serviceitem_link_3?: string
+  serviceitem_subtitle_1?: string
+  serviceitem_subtitle_2?: string
+  serviceitem_subtitle_3?: string
+  serviceitem_title_1?: string
+  serviceitem_title_2?: string
+  serviceitem_title_3?: string
   serviceitem_url_1?: string
   serviceitem_url_2?: string
   serviceitem_url_3?: string
@@ -1702,6 +1716,8 @@ function clearVunoraNextValues(): void {
   clientPostsCache.clear()
   clientPostBySlugCache.clear()
   vunoraHeldAt = new WeakMap()
+  vunoraMissedAt.clear()
+  vunoraSlowAt = 0
 }
 const VUNORA_SERVER_FRESH_MS = 30_000
 const VUNORA_SERVER_STALE_MS = 600_000
@@ -1758,12 +1774,35 @@ function vunoraHeldAge(store: Map<string, unknown>, key: string): number {
 }
 const VUNORA_SERVER_WAIT_MS = 1_500
 const vunoraWaits = new WeakMap<Promise<void>, Promise<void> | true>()
-function vunoraOldRead(read: Promise<void>, _result: { data: unknown; settled: boolean }): void {
+function vunoraOldRead(read: Promise<void>, age: number): void {
+  if (age <= VUNORA_SERVER_STALE_MS && Date.now() - vunoraSlowAt < VUNORA_SERVER_FRESH_MS) return
+  vunoraWaitFor(read, VUNORA_SERVER_WAIT_MS)
+}
+const VUNORA_MISS_HOLD_MS = 1_000
+const vunoraMissedAt = new Map<string, number>()
+let vunoraSlowAt = 0
+function vunoraNoteMiss(id: string): void {
+  vunoraMissedAt.delete(id)
+  if (vunoraMissedAt.size >= VUNORA_SERVER_HOLD_MAX) {
+    vunoraMissedAt.delete(vunoraMissedAt.keys().next().value as string)
+  }
+  vunoraMissedAt.set(id, Date.now())
+}
+function vunoraFirstRead(read: Promise<void>): void {
+  if (Date.now() - vunoraSlowAt < VUNORA_SERVER_FRESH_MS) return
+  vunoraWaitFor(read, VUNORA_TIMEOUT_MS, () => {
+    vunoraSlowAt = Date.now()
+  })
+}
+function vunoraWaitFor(read: Promise<void>, ms: number, onTimeout?: () => void): void {
   const waited = vunoraWaits.get(read)
   if (waited === true) return
   if (waited) throw waited
   const wait = new Promise<void>((resolve) => {
-    const timer = setTimeout(resolve, VUNORA_SERVER_WAIT_MS)
+    const timer = setTimeout(() => {
+      onTimeout?.()
+      resolve()
+    }, ms)
     void read.then(() => {
       clearTimeout(timer)
       resolve()
@@ -1830,10 +1869,16 @@ function vunoraRead<T>(
   }
   if (withFallback) result.fallback = !has && vunoraFailures.has(id)
   if (has && age < VUNORA_SERVER_FRESH_MS) return result
+  const shared = seedKey === key && vunoraServerRuntime()
+  const missedAgo = shared && !has ? Date.now() - (vunoraMissedAt.get(id) ?? 0) : VUNORA_SERVER_FRESH_MS
+  const missed = missedAgo < VUNORA_SERVER_FRESH_MS
+  if (missed) result.settled = true
+  if (missedAgo < VUNORA_MISS_HOLD_MS) return result
   const inflight = vunoraInflight.get(id)
   if (inflight) {
     vunoraBuildWait(inflight)
-    if (has && age > VUNORA_SERVER_STALE_MS) vunoraOldRead(inflight, result)
+    if (has) vunoraOldRead(inflight, age)
+    if (shared && !has && !missed) vunoraFirstRead(inflight)
     return result
   }
   const failed = vunoraFailures.get(id)
@@ -1846,6 +1891,7 @@ function vunoraRead<T>(
       (value) => {
         if (vunoraInflight.get(id) !== request) return
         vunoraKeep(store, key, value)
+        if (value === null && shared) vunoraNoteMiss(id)
         if (typeof window !== 'undefined' && vunoraSeedValues.has(ns + '|' + seedKey)) vunoraBrowserAnswers.set(id, value)
         vunoraTagSeed(value, id)
         vunoraFailures.delete(id)
@@ -1858,6 +1904,7 @@ function vunoraRead<T>(
           vunoraFailures.delete(vunoraFailures.keys().next().value as string)
         }
         vunoraFailures.set(id, { at: Date.now(), count: (vunoraFailures.get(id)?.count ?? 0) + 1, outage: vunoraIsOutage(err) })
+        if (vunoraIsOutage(err)) vunoraSlowAt = Date.now()
         if (withFallback) result.fallback = true
       },
     )
@@ -1869,7 +1916,8 @@ function vunoraRead<T>(
     })
   vunoraInflight.set(id, request)
   vunoraBuildWait(request)
-  if (has && age > VUNORA_SERVER_STALE_MS) vunoraOldRead(request, result)
+  if (has) vunoraOldRead(request, age)
+  if (shared && !has && !missed) vunoraFirstRead(request)
   return result
 }
 
@@ -4690,7 +4738,7 @@ export function vunoraLocale(
 // language (a literal in its code). A language with no row of its own for one
 // reads the default language's row, so an edit there reaches it.
 vunoraFollowDefault.locale = "bg"
-vunoraFollowDefault.pages = {"history":["text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"services":["text_1","text_2","text_3","url_1","text_4","url_2","url_3"],"special-days":["para_2","para_3"],"table":["masa_category_bar_nav_aria_label_1","masa_client_link_href_1","masa_client_link_label_1","masa_drawer_text_1","masa_drawer_text_2","masa_drawer_text_3","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}
+vunoraFollowDefault.pages = {"history":["text_2","text_3","text_4","text_5","text_6","text_7","text_8","text_9","text_10","text_11","text_12","text_13","text_14","text_15","text_16","text_17","text_18","text_19"],"lunch-menu":["link_href_1","para_8"],"services":["serviceitem_subtitle_1","serviceitem_title_1","serviceitem_description_1","serviceitem_label_1","serviceitem_link_1","serviceitem_subtitle_2","serviceitem_title_2","serviceitem_description_2","serviceitem_label_2","serviceitem_link_2","serviceitem_subtitle_3","serviceitem_title_3","serviceitem_description_3","serviceitem_label_3","serviceitem_link_3"],"special-days":["para_2","para_3"],"table":["masa_category_bar_nav_aria_label_1","masa_client_link_href_1","masa_client_link_label_1","masa_drawer_text_2","masa_drawer_text_4","masa_drawer_text_5","masa_drawer_text_6","masa_taste_wizard_button_aria_label_1"],"offline":["heading_1","para_1","button_label_1","para_2","para_3","para_4"]}
 
 // The site's next-intl words (the "Site text" block), registered for click-to-edit in a preview only.
 const VUNORA_SITE_DICTIONARY_KEY = "6e6db8865f0d3953"
